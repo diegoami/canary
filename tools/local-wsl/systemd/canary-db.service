@@ -1,0 +1,9 @@
+[Unit]
+Description=Canary local MariaDB
+
+[Service]
+Type=notify
+UMask=0077
+RuntimeDirectory=canary
+RuntimeDirectoryMode=0700
+ExecStart=/usr/sbin/mariadbd --no-defaults --datadir=%h/projects/canary/build/local/runtime/db --socket=%t/canary/mariadb.sock --pid-file=%t/canary/mariadb.pid --bind-address=127.0.0.1 --port=3306 --skip-name-resolve

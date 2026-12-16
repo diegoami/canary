@@ -1,0 +1,11 @@
+[Unit]
+Description=Canary client login webservice (opentibiabr/login-server)
+Requires=canary-db.service
+After=canary-db.service
+
+[Service]
+Type=exec
+UMask=0077
+WorkingDirectory=%h/projects/canary/build/local/login-server
+EnvironmentFile=%h/projects/canary/build/local/runtime/login-server.env
+ExecStart=%h/projects/canary/build/local/login-server/login-server
