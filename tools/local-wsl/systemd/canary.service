@@ -1,0 +1,10 @@
+[Unit]
+Description=Canary world server (global map)
+Requires=canary-db.service
+After=canary-db.service
+
+[Service]
+Type=exec
+UMask=0077
+WorkingDirectory=%h/projects/canary
+ExecStart=%h/projects/canary/build/local/release/canary
